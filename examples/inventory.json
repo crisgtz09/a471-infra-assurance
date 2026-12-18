@@ -1,0 +1,6 @@
+{
+  "hosts":[{"name":"lab-hypervisor-01","ram_gib":64,"storage_gib":1000},{"name":"lab-hypervisor-02","ram_gib":64,"storage_gib":1000}],
+  "vms":[{"name":"lab-app","host":"lab-hypervisor-01","ram_gib":16,"storage_gib":100},{"name":"lab-storage","host":"lab-hypervisor-02","ram_gib":32,"storage_gib":700}],
+  "rules":[{"source":"192.0.2.0/24","destination":"198.51.100.10/32","ports":[443],"action":"allow"}],
+  "checks":[{"name":"permitted application access","source":"192.0.2.2","destination":"198.51.100.10","port":443,"expected":true},{"name":"denied management access","source":"192.0.2.2","destination":"198.51.100.10","port":22,"expected":false}]
+}
